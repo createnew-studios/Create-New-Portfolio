@@ -4,6 +4,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import MediaModal from "./works/MediaModal";
+import FeaturedThumbnailSlideshow from "./works/FeaturedThumbnailSlideshow";
 import { YouTubePlayer } from "./works/LongVideos";
 
 type VideoItem = {
@@ -56,7 +57,9 @@ const VIDEOS: VideoItem[] = [
 ];
 
 const PER_PAGE = 3;
-const PAGE_COUNT = Math.ceil(VIDEOS.length / PER_PAGE);
+// The slideshow is a portfolio link, not a video modal entry.
+const ITEM_COUNT = VIDEOS.length + 1;
+const PAGE_COUNT = Math.ceil(ITEM_COUNT / PER_PAGE);
 const GAP = "1.25rem";
 
 /* -------------------------------------------------------------------------- */
@@ -191,7 +194,7 @@ function ArrowButton({
       disabled={!visible}
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      aria-label={isPrev ? "Show previous videos" : "Show next videos"}
+      aria-label={isPrev ? "Show previous projects" : "Show next projects"}
       className={`pointer-events-auto absolute top-1/2 z-10 flex h-14 w-14 -translate-y-1/2 items-center justify-center
                   rounded-full border border-[#A9C0BB]/30 bg-[#10343A]/90 text-[#F4EFE6] backdrop-blur-md
                   transition-all duration-300 ease-out
@@ -251,7 +254,7 @@ export default function VideoShowcase({
   );
 
   // Align the final partial page to the right so it still displays a full row.
-  const firstVisibleIndex = Math.min(page * PER_PAGE, Math.max(0, VIDEOS.length - PER_PAGE));
+  const firstVisibleIndex = Math.min(page * PER_PAGE, Math.max(0, ITEM_COUNT - PER_PAGE));
   const translate = `calc(${-firstVisibleIndex * 100 / PER_PAGE}% - ${firstVisibleIndex / PER_PAGE} * ${GAP})`;
 
   return (
@@ -294,6 +297,8 @@ export default function VideoShowcase({
                   onSelect={() => openVideo(i)}
                 />
               ))}
+              {/* The final project card showcases the geography artwork collection. */}
+              <FeaturedThumbnailSlideshow active={activeIndex === null} />
             </div>
           </div>
 

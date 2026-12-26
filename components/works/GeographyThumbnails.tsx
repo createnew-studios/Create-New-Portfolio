@@ -39,6 +39,7 @@ const thumbnails = [
   { slug: "geography-thumbnail-27", title: "Michigan" },
   { slug: "geography-thumbnail-28", title: "Transylvania" },
   { slug: "geography-thumbnail-29", title: "Virginia" },
+  { slug: "geography-thumbnail-30", title: "Nebraska Is Insane" },
 ];
 
 // ==================== CAROUSEL SETTINGS ====================
@@ -236,8 +237,9 @@ export default function GeographyThumbnails() {
     <>
       <section
         ref={sectionRef}
+        id="geography-thumbnails"
         data-autoplay={active !== null ? "paused" : "playing"}
-        className="border-t border-white/10 py-7 md:py-9"
+        className="scroll-mt-28 border-t border-white/10 py-7 md:py-9"
         aria-label="Geography Thumbnails"
       >
         {/* Section heading — same typography and spacing as the other Works galleries. */}

@@ -1,0 +1,28 @@
+/* Six four-second slots: three seconds at rest, one second sliding right to left.
+   The track is one card wide; each child occupies exactly that width.
+   The seventh frame repeats the first, so the animation restarts without a jump. */
+.track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  animation: thumbnail-slide 24s cubic-bezier(0.45, 0, 0.2, 1) infinite paused;
+  will-change: transform;
+}
+
+@keyframes thumbnail-slide {
+  0.00000%, 12.50000% { transform: translate3d(0%, 0, 0); }
+  16.66667%, 29.16667% { transform: translate3d(-100%, 0, 0); }
+  33.33333%, 45.83333% { transform: translate3d(-200%, 0, 0); }
+  50.00000%, 62.50000% { transform: translate3d(-300%, 0, 0); }
+  66.66667%, 79.16667% { transform: translate3d(-400%, 0, 0); }
+  83.33333%, 95.83333% { transform: translate3d(-500%, 0, 0); }
+  100% { transform: translate3d(-600%, 0, 0); }
+}
+
+/* Respect system reduced-motion preferences; keep the first image visible. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    will-change: auto;
+  }
+}
