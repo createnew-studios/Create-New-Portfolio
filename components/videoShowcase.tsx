@@ -23,7 +23,8 @@ const VIDEOS: VideoItem[] = [
     id: "congo-documentary",
     title: "Congo Documentary Map Animation",
     description: "Map-based visual storytelling for La Minute Géographie’s documentary on the Congo.",
-    // The full video is available on YouTube; add a silent local preview when supplied.
+    // Silent, lightweight one-minute preview from the studio’s supplied footage.
+    videoSrc: "/videoEditingService/congo-documentary-preview.mp4",
     youtubeUrl: "https://youtu.be/HYQ4qJeYF38",
     poster: "/videoEditingService/congo-documentary-poster.jpg",
   },
@@ -36,14 +37,6 @@ const VIDEOS: VideoItem[] = [
     youtubeUrl: "https://youtu.be/_89YYh8vEWQ",
   },
   {
-    id: "hawaii-luxury-mansion",
-    title: "Real Estate Animation",
-    description: "Cinematic property visuals and animated location maps for a luxury Hawaii mansion.",
-    videoSrc: "/videoEditingService/hawaii-luxury-mansion-preview.mp4",
-    youtubeUrl: "https://youtu.be/qnG0L6hT3m0",
-    poster: "/realEstateVideos/hawaii-luxury-mansion.jpg",
-  },
-  {
     // Lightweight first-minute loop; full film opens in the shared video modal.
     id: "atlanta-marathon",
     title: "Marathon Route Animation",
@@ -51,6 +44,14 @@ const VIDEOS: VideoItem[] = [
     videoSrc: "/videoEditingService/atlanta-marathon-preview.mp4",
     youtubeUrl: "https://youtu.be/7CM8A44kArU",
     poster: "/videoEditingService/atlanta-marathon-poster.jpg",
+  },
+  {
+    id: "hawaii-luxury-mansion",
+    title: "Real Estate Animation",
+    description: "Cinematic property visuals and animated location maps for a luxury Hawaii mansion.",
+    videoSrc: "/videoEditingService/hawaii-luxury-mansion-preview.mp4",
+    youtubeUrl: "https://youtu.be/qnG0L6hT3m0",
+    poster: "/realEstateVideos/hawaii-luxury-mansion.jpg",
   },
 ];
 
