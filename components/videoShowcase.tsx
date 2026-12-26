@@ -32,14 +32,6 @@ const VIDEOS: VideoItem[] = [
     poster: "/videoEditingService/congo-documentary-poster.jpg",
   },
   {
-    id: "map-animation",
-    title: "Map Animation",
-    description: "Custom geographic storytelling with cinematic map motion.",
-    // Silent 60-second preview; the full film opens through the YouTube modal.
-    videoSrc: "/videoEditingService/map-animation-preview.mp4",
-    youtubeUrl: "https://youtu.be/_89YYh8vEWQ",
-  },
-  {
     // Lightweight first-minute loop; full film opens in the shared video modal.
     id: "atlanta-marathon",
     title: "Marathon Route Animation",
@@ -55,6 +47,23 @@ const VIDEOS: VideoItem[] = [
     videoSrc: "/videoEditingService/hawaii-luxury-mansion-preview.mp4",
     youtubeUrl: "https://youtu.be/qnG0L6hT3m0",
     poster: "/realEstateVideos/hawaii-luxury-mansion.jpg",
+  },
+  {
+    id: "map-animation",
+    title: "Map Animation",
+    description: "Custom geographic storytelling with cinematic map motion.",
+    // Silent 60-second preview; the full film opens through the YouTube modal.
+    videoSrc: "/videoEditingService/map-animation-preview.mp4",
+    youtubeUrl: "https://youtu.be/_89YYh8vEWQ",
+  },
+  {
+    // Lightweight muted preview from the supplied original; full video opens in the shared modal.
+    id: "fansy-map-animation",
+    title: "Fansy Map Animation",
+    description: "Expressive geography storytelling with cinematic map motion inspired by GeoGlobeTales.",
+    videoSrc: "/videoEditingService/fansy-map-animation-preview.mp4",
+    youtubeUrl: "https://youtu.be/HraZwPDYzVE",
+    poster: "/videoEditingService/fansy-map-animation-poster.jpg",
   },
 ];
 
