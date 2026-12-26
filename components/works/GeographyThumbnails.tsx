@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize } from "lucide-react";
-import MediaModal from "./MediaModal";
+import GeographyThumbnailModal from "./GeographyThumbnailModal";
 
 // ==================== THUMBNAIL DATA ====================
 // Keep matching WebP filenames in public/geographyThumbnails/preview and /full.
@@ -335,34 +335,12 @@ export default function GeographyThumbnails() {
       </section>
       {/* Full-resolution modal — only requested image is loaded. */}
       {active && activeIndex !== null && (
-        <MediaModal
-          title={active.title}
+        <GeographyThumbnailModal
+          items={thumbnails}
+          index={activeIndex}
           onClose={() => setActiveIndex(null)}
-          onPrevious={() => setActiveIndex((i) => i === null ? null : (i + thumbnails.length - 1) % thumbnails.length)}
-          onNext={() => setActiveIndex((i) => i === null ? null : (i + 1) % thumbnails.length)}
-          hasPrevious
-          hasNext
-        >
-          {/* Keep the artwork unobstructed in the full-resolution preview. */}
-          <div className="flex w-full flex-col bg-[#111111]">
-            <div className="relative aspect-video w-full bg-black">
-              <Image
-                key={active.slug}
-                src={`${assetRoot}/full/${active.slug}.webp`}
-                alt={active.title}
-                fill
-                unoptimized
-                loading="eager"
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-            {/* Minimal image counter, outside the artwork. */}
-            <div className="flex justify-center border-t border-white/10 px-4 py-2.5">
-              <span className="text-xs text-white/60">{activeIndex + 1} / {thumbnails.length}</span>
-            </div>
-          </div>
-        </MediaModal>
+          onChange={setActiveIndex}
+        />
       )}
     </>
   );

@@ -1,16 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { Maximize } from "lucide-react";
 import styles from "./FeaturedThumbnailSlideshow.module.css";
 
 // Reuse the lightweight 640 × 360 gallery previews; never load full-size artwork here.
 // Display order follows the six examples selected for the homepage.
-const slides = ["08", "10", "13", "02", "30", "20"];
-const frames = [...slides, slides[0]]; // Duplicate the opening image for a seamless wrap.
+export const featuredThumbnails = [
+  { slug: "geography-thumbnail-08", title: "Italy’s UNESCO Sites" },
+  { slug: "geography-thumbnail-10", title: "Egypt – 97% Empty" },
+  { slug: "geography-thumbnail-13", title: "Lake Victoria" },
+  { slug: "geography-thumbnail-02", title: "China’s Big Gamble" },
+  { slug: "geography-thumbnail-30", title: "Nebraska Is Insane" },
+  { slug: "geography-thumbnail-20", title: "Gaza Strip" },
+];
+const frames = [...featuredThumbnails, featuredThumbnails[0]]; // Repeat the first frame to wrap seamlessly.
 
-export default function FeaturedThumbnailSlideshow({ active }: { active: boolean }) {
+export default function FeaturedThumbnailSlideshow({ active, onSelect }: { active: boolean; onSelect: (index: number) => void }) {
   const preview = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -37,11 +44,41 @@ export default function FeaturedThumbnailSlideshow({ active }: { active: boolean
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
+  // Resolve the actual frame at the moment of the click. During a transition,
+  // use the image under the pointer; keyboard or caption clicks use the dominant frame.
+  const openVisibleThumbnail = (event: MouseEvent<HTMLButtonElement>) => {
+    const viewport = preview.current;
+    if (!viewport) return;
+    const bounds = viewport.getBoundingClientRect();
+    const pointerInPreview = event.detail > 0 &&
+      event.clientX >= bounds.left && event.clientX < bounds.right &&
+      event.clientY >= bounds.top && event.clientY < bounds.bottom;
+    let bestIndex = 0;
+    let bestWidth = -1;
+    for (const frame of viewport.querySelectorAll<HTMLElement>("[data-thumbnail-index]")) {
+      const rect = frame.getBoundingClientRect();
+      const left = Math.max(rect.left, bounds.left);
+      const right = Math.min(rect.right, bounds.right);
+      const width = Math.max(0, right - left);
+      const index = Number(frame.dataset.thumbnailIndex);
+      if (pointerInPreview && width > 0 && event.clientX >= left && event.clientX < right) {
+        onSelect(index);
+        return;
+      }
+      if (width > bestWidth) {
+        bestWidth = width;
+        bestIndex = index;
+      }
+    }
+    onSelect(bestIndex);
+  };
+
   return (
-    <a
-      href="/works#geography-thumbnails"
-      onClick={() => window.dispatchEvent(new Event("create-new:leave-showreel"))}
-      aria-label="View the full geography thumbnail gallery"
+    <button
+      type="button"
+      onClick={openVisibleThumbnail}
+      aria-haspopup="dialog"
+      aria-label="View the displayed geography thumbnail in full quality"
       className="group block flex-none snap-start self-start text-left
                  w-[82%] sm:w-[60%] md:w-[calc((100%-2*1.25rem)/3)]
                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE]"
@@ -53,10 +90,10 @@ export default function FeaturedThumbnailSlideshow({ active }: { active: boolean
           className={styles.track}
           style={{ animationPlayState: active && visible && pageVisible ? "running" : "paused" }}
         >
-          {frames.map((id, index) => (
-            <span key={id + "-" + index} className="relative block h-full w-full shrink-0">
+          {frames.map((item, index) => (
+            <span key={item.slug + "-" + index} data-thumbnail-index={index % featuredThumbnails.length} className="relative block h-full w-full shrink-0">
               <Image
-                src={`/geographyThumbnails/preview/geography-thumbnail-${id}.webp`}
+                src={`/geographyThumbnails/preview/${item.slug}.webp`}
                 alt=""
                 fill
                 unoptimized
@@ -69,10 +106,10 @@ export default function FeaturedThumbnailSlideshow({ active }: { active: boolean
           ))}
         </span>
 
-        {/* A link affordance instead of the video play icon. */}
+        {/* Match the full-gallery expand affordance. */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071E23]/30 via-transparent to-transparent" />
-        <span aria-hidden="true" className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD3AE]/95 text-[#071E23] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-          <ArrowUpRight size={18} />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD3AE]/95 text-[#071E23] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <Maximize size={18} />
         </span>
       </span>
       <span className="mt-4 block">
@@ -83,6 +120,6 @@ export default function FeaturedThumbnailSlideshow({ active }: { active: boolean
           High-impact map-based thumbnails for geography, history and documentary storytelling.
         </span>
       </span>
-    </a>
+    </button>
   );
 }

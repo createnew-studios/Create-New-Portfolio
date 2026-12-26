@@ -4,7 +4,8 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import MediaModal from "./works/MediaModal";
-import FeaturedThumbnailSlideshow from "./works/FeaturedThumbnailSlideshow";
+import FeaturedThumbnailSlideshow, { featuredThumbnails } from "./works/FeaturedThumbnailSlideshow";
+import GeographyThumbnailModal from "./works/GeographyThumbnailModal";
 import { YouTubePlayer } from "./works/LongVideos";
 
 type VideoItem = {
@@ -57,7 +58,7 @@ const VIDEOS: VideoItem[] = [
 ];
 
 const PER_PAGE = 3;
-// The slideshow is a portfolio link, not a video modal entry.
+// The slideshow has its own image viewer, separate from video modal navigation.
 const ITEM_COUNT = VIDEOS.length + 1;
 const PAGE_COUNT = Math.ceil(ITEM_COUNT / PER_PAGE);
 const GAP = "1.25rem";
@@ -231,7 +232,10 @@ export default function VideoShowcase({
 }: VideoShowcaseProps) {
   const [page, setPage] = useState(0);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [thumbnailIndex, setThumbnailIndex] = useState<number | null>(null);
   const activeVideo = activeIndex === null ? null : VIDEOS[activeIndex];
+  // Pause every homepage preview while either kind of shared media viewer is open.
+  const previewsActive = activeIndex === null && thumbnailIndex === null;
 
   // Use the Works page modal for full-quality playback; pause preview loops while open.
   const openVideo = (index: number) => setActiveIndex(index);
@@ -293,12 +297,12 @@ export default function VideoShowcase({
                 <VideoCard
                   key={video.id}
                   video={video}
-                  active={activeIndex === null}
+                  active={previewsActive}
                   onSelect={() => openVideo(i)}
                 />
               ))}
               {/* The final project card showcases the geography artwork collection. */}
-              <FeaturedThumbnailSlideshow active={activeIndex === null} />
+              <FeaturedThumbnailSlideshow active={previewsActive} onSelect={setThumbnailIndex} />
             </div>
           </div>
 
@@ -309,6 +313,16 @@ export default function VideoShowcase({
           </div>
         </div>
       </div>
+
+      {/* Open the selected artwork directly, without leaving the homepage. */}
+      {thumbnailIndex !== null && (
+        <GeographyThumbnailModal
+          items={featuredThumbnails}
+          index={thumbnailIndex}
+          onClose={() => setThumbnailIndex(null)}
+          onChange={setThumbnailIndex}
+        />
+      )}
 
       {/* Full-quality YouTube playback matches the long-form Works gallery. */}
       {activeVideo && activeIndex !== null && (
