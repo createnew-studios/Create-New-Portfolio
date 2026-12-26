@@ -4,6 +4,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import cardStyles from "./selectedWorkCard.module.css";
+import AnimatedButton from "./animatedButton";
 import MediaModal from "./works/MediaModal";
 import FeaturedThumbnailSlideshow, { featuredThumbnails } from "./works/FeaturedThumbnailSlideshow";
 import GeographyThumbnailModal from "./works/GeographyThumbnailModal";
@@ -283,20 +284,16 @@ export default function VideoShowcase({
           </h2>
 
           {/* Open the complete Works page, using the same destination as the navigation. */}
-          <a
+          <AnimatedButton
+            text="See All Projects"
             href="/works"
+            variant="projects"
             onClick={() => window.dispatchEvent(new Event("create-new:leave-showreel"))}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#FFD3AE]/45 px-4 py-3 text-sm font-medium text-[#FFD3AE] transition-colors duration-300 hover:border-[#FFD3AE] hover:bg-[#FFD3AE] hover:text-[#071E23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE] md:px-5 md:text-base"
-          >
-            See All Projects
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M7 17 17 7M8 7h9v9" />
-            </svg>
-          </a>
+          />
         </header>
 
         <div className="relative">
-          <div className="snap-x snap-mandatory overflow-x-auto md:snap-none md:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="-my-4 snap-x snap-mandatory overflow-x-auto py-4 md:-mx-4 md:snap-none md:overflow-hidden md:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div
               className="flex gap-5 transition-transform duration-[1050ms] ease-[cubic-bezier(0.45,0,0.2,1)]
                          will-change-transform motion-reduce:transition-none

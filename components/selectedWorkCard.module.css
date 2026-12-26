@@ -19,12 +19,15 @@
   transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
 
-/* Match the contact panel's peach-tinted hover/focus treatment. */
+/* Shared hover accent for Selected Works and footer social cards.
+   Match the testimonial card's exact peach border, wash and soft glow. */
 .card:hover,
-.card:focus-visible {
-  background: rgba(253, 186, 128, 0.04);
-  border-color: rgba(253, 186, 128, 0.30);
-  box-shadow: inset 0 1px 0 rgba(255, 211, 174, 0.06);
+.card:focus-visible,
+.hoverGlow:hover,
+.hoverGlow:focus-visible {
+  background-color: rgba(253, 186, 128, 0.04);
+  border-color: rgba(253, 186, 128, 0.48);
+  box-shadow: 0 0 16px rgba(253, 186, 128, 0.09), inset 0 0 0 1px rgba(253, 186, 128, 0.035);
 }
 
 .media {

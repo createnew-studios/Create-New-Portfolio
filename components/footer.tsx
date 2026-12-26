@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Image from "next/image";
+import glassStyles from "./selectedWorkCard.module.css";
 
 type Social = {
   name: string;
@@ -101,7 +102,7 @@ export default function Footer({ id }: { id: string }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${s.name}`}
-                    className="group relative flex h-full min-w-0 flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal-400/40 hover:bg-teal-400/[0.05] hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 lg:min-w-[150px]"
+                    className={`${glassStyles.hoverGlow} group relative flex h-full min-w-0 flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD3AE] lg:min-w-[150px]`}
                   >
                     {/* Icon and Arrow */}
                     <div className="flex items-center justify-between gap-6">
@@ -127,7 +128,7 @@ export default function Footer({ id }: { id: string }) {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         aria-hidden="true"
-                        className="h-4 w-4 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-400"
+                        className="h-4 w-4 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFD3AE]"
                       >
                         <path d="M7 17 17 7M7 7h10v10" />
                       </svg>
@@ -136,7 +137,7 @@ export default function Footer({ id }: { id: string }) {
 
                     {/* Social Details */}
                     <div className="flex flex-col gap-1.5">
-                      <span className="text-sm font-semibold text-white/90 transition-colors group-hover:text-teal-400">
+                      <span className="text-sm font-semibold text-white/90 transition-colors group-hover:text-[#FFD3AE]">
                         {s.name}
                       </span>
                     </div>
