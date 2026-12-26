@@ -3,6 +3,7 @@
 
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import cardStyles from "./selectedWorkCard.module.css";
 import MediaModal from "./works/MediaModal";
 import FeaturedThumbnailSlideshow, { featuredThumbnails } from "./works/FeaturedThumbnailSlideshow";
 import GeographyThumbnailModal from "./works/GeographyThumbnailModal";
@@ -112,12 +113,12 @@ const VideoCard = memo(function VideoCard({
       onClick={onSelect}
       aria-label={`Watch ${video.title} in full quality`}
       aria-haspopup="dialog"
-      className="group block flex-none snap-start text-left self-start
+      className={`${cardStyles.card} group flex-none snap-start self-stretch text-left
                  w-[82%] sm:w-[60%]
                  md:w-[calc((100%-2*1.25rem)/3)]
-                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE]"
+                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE]`}
     >
-      <span className="relative block aspect-video overflow-hidden bg-[#10343A]">
+      <span className={`${cardStyles.media} relative block aspect-video overflow-hidden bg-[#10343A]`}>
         {video.videoSrc ? (
         <video
           ref={ref}
@@ -161,7 +162,7 @@ const VideoCard = memo(function VideoCard({
         </span>
       </span>
 
-      <span className="mt-4 block">
+      <span className={`${cardStyles.caption} block`}>
         <span className="block text-sm font-semibold uppercase tracking-wide text-[#F4EFE6] md:text-base">
           {video.title}
         </span>

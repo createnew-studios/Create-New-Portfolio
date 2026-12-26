@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { Maximize } from "lucide-react";
 import styles from "./FeaturedThumbnailSlideshow.module.css";
+import cardStyles from "../selectedWorkCard.module.css";
 
 // Reuse the lightweight 640 × 360 gallery previews; never load full-size artwork here.
 // Display order follows the six examples selected for the homepage.
@@ -79,11 +80,11 @@ export default function FeaturedThumbnailSlideshow({ active, onSelect }: { activ
       onClick={openVisibleThumbnail}
       aria-haspopup="dialog"
       aria-label="View the displayed geography thumbnail in full quality"
-      className="group block flex-none snap-start self-start text-left
+      className={`${cardStyles.card} group flex-none snap-start self-stretch text-left
                  w-[82%] sm:w-[60%] md:w-[calc((100%-2*1.25rem)/3)]
-                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE]"
+                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE]`}
     >
-      <span ref={preview} className="relative block aspect-video overflow-hidden bg-[#10343A]">
+      <span ref={preview} className={`${cardStyles.media} relative block aspect-video overflow-hidden bg-[#10343A]`}>
         {/* Single image-sized preview: each slide fills the frame, then moves left. */}
         <span
           aria-hidden="true"
@@ -112,7 +113,7 @@ export default function FeaturedThumbnailSlideshow({ active, onSelect }: { activ
           <Maximize size={18} />
         </span>
       </span>
-      <span className="mt-4 block">
+      <span className={`${cardStyles.caption} block`}>
         <span className="block text-sm font-semibold uppercase tracking-wide text-[#F4EFE6] md:text-base">
           Geography Thumbnails
         </span>
