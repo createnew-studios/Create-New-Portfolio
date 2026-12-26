@@ -30,6 +30,12 @@ type LongVideosProps = {
 // Add or remove your YouTube videos here
 const longVideos: LongVideo[] = [
   {
+    // Reuse the homepage poster to avoid duplicating the image asset.
+    title: "Pourquoi la guerre du Congo ne finit jamais ?",
+    poster: "/videoEditingService/congo-documentary-poster.jpg",
+    url: "https://youtu.be/HYQ4qJeYF38",
+  },
+  {
     title: "La frontière la plus dangereuse d’Europe se trouve en Afrique",
     poster: "/longVideos/gabriel-border.jpg",
     url: "https://youtu.be/BcffUpDw7_Q",
