@@ -2,6 +2,7 @@
 "use client";
 
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import MediaModal from "./works/MediaModal";
 import { YouTubePlayer } from "./works/LongVideos";
 
@@ -9,7 +10,8 @@ type VideoItem = {
   id: string;
   title: string;
   description: string;
-  videoSrc: string;
+  // A poster-only card is supported until its local video preview is available.
+  videoSrc?: string;
   youtubeUrl: string;
   poster?: string;
 };
@@ -17,6 +19,14 @@ type VideoItem = {
 // Homepage highlights only. Add approved new projects here in display order.
 // Full portfolio remains on the /works page.
 const VIDEOS: VideoItem[] = [
+  {
+    id: "congo-documentary",
+    title: "Congo Documentary Map Animation",
+    description: "Map-based visual storytelling for La Minute Géographie’s documentary on the Congo.",
+    // The full video is available on YouTube; add a silent local preview when supplied.
+    youtubeUrl: "https://youtu.be/HYQ4qJeYF38",
+    poster: "/videoEditingService/congo-documentary-poster.jpg",
+  },
   {
     id: "map-animation",
     title: "Map Animation",
@@ -63,6 +73,22 @@ const VideoCard = memo(function VideoCard({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  // Play only visible previews, including cards reached by swiping on mobile.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.35);
+    }, { threshold: [0, 0.35] });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [video.videoSrc]);
 
   useEffect(() => {
     setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -71,9 +97,9 @@ const VideoCard = memo(function VideoCard({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (active && !reduceMotion) el.play().catch(() => {});
+    if (active && visible && !reduceMotion) el.play().catch(() => {});
     else el.pause();
-  }, [active, reduceMotion]);
+  }, [active, visible, reduceMotion]);
 
   return (
     <button
@@ -87,6 +113,7 @@ const VideoCard = memo(function VideoCard({
                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD3AE]"
     >
       <span className="relative block aspect-video overflow-hidden bg-[#10343A]">
+        {video.videoSrc ? (
         <video
           ref={ref}
           src={`${video.videoSrc}#t=0.1`}
@@ -101,6 +128,15 @@ const VideoCard = memo(function VideoCard({
           className="pointer-events-none h-full w-full object-cover transition-transform duration-700 ease-out
                      group-hover:scale-[1.04] motion-reduce:transition-none"
         />
+        ) : video.poster ? (
+          <Image
+            src={video.poster}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 33vw, 82vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+        ) : null}
 
         <span
           aria-hidden
@@ -110,9 +146,9 @@ const VideoCard = memo(function VideoCard({
 
         <span
           aria-hidden
-          className="absolute right-3 top-3 flex h-9 w-9 -translate-y-1 items-center justify-center rounded-full
-                     bg-[#FFD3AE]/95 text-[#071E23] opacity-0 backdrop-blur transition-all duration-300
-                     group-hover:translate-y-0 group-hover:opacity-100"
+          className={`absolute right-3 top-3 flex h-9 w-9 -translate-y-1 items-center justify-center rounded-full
+                     bg-[#FFD3AE]/95 text-[#071E23] backdrop-blur transition-all duration-300
+                     group-hover:translate-y-0 group-hover:opacity-100 ${video.videoSrc ? "opacity-0" : "opacity-100"}`}
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 6v12l10-6z" fill="currentColor" stroke="none" />
@@ -213,7 +249,9 @@ export default function VideoShowcase({
     []
   );
 
-  const translate = `calc(${page * -100}% - ${page} * ${GAP})`;
+  // Align the final partial page to the right so it still displays a full row.
+  const firstVisibleIndex = Math.min(page * PER_PAGE, Math.max(0, VIDEOS.length - PER_PAGE));
+  const translate = `calc(${-firstVisibleIndex * 100 / PER_PAGE}% - ${firstVisibleIndex / PER_PAGE} * ${GAP})`;
 
   return (
     <section
@@ -251,7 +289,7 @@ export default function VideoShowcase({
                 <VideoCard
                   key={video.id}
                   video={video}
-                  active={activeIndex === null && Math.floor(i / PER_PAGE) === page}
+                  active={activeIndex === null}
                   onSelect={() => openVideo(i)}
                 />
               ))}
