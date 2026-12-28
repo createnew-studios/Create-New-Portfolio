@@ -8,7 +8,11 @@ const motionGraphicsVideos = [
     poster: "https://i.ytimg.com/vi/CpH_TvgSc5I/hqdefault.jpg",
     url: "https://youtu.be/CpH_TvgSc5I",
   },
-  { title: "Coming soon", poster: "", url: "", placeholder: true },
+  {
+    title: "Motion Graphics Showcase",
+    poster: "https://i.ytimg.com/vi/hmm10HY6Nuc/hqdefault.jpg",
+    url: "https://youtu.be/hmm10HY6Nuc",
+  },
   { title: "Coming soon", poster: "", url: "", placeholder: true },
 ];
 
