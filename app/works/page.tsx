@@ -2,6 +2,7 @@
 import ShortVideos from "@/components/works/ShortVideos";
 import LongVideos from "@/components/works/LongVideos";
 import DocumentaryMapVideos from "@/components/works/DocumentaryMapVideos";
+import MotionGraphicsVideos from "@/components/works/MotionGraphicsVideos";
 import RealEstateVideos from "@/components/works/RealEstateVideos";
 import Footer from "@/components/footer";
 import GeographyThumbnails from "@/components/works/GeographyThumbnails";
@@ -34,30 +35,7 @@ export default function WorksPage() {
         <DocumentaryMapVideos />
 
         {/* Motion Graphics */}
-        <LongVideos
-          title="Motion Graphics"
-          description="Cinematic motion and creative editing."
-          videos={[
-            {
-              title: "Coming soon",
-              poster: "",
-              url: "",
-              placeholder: true,
-            },
-            {
-              title: "Coming soon",
-              poster: "",
-              url: "",
-              placeholder: true,
-            },
-            {
-              title: "Coming soon",
-              poster: "",
-              url: "",
-              placeholder: true,
-            },
-          ]}
-        />
+        <MotionGraphicsVideos />
 
         {/* Real Estate */}
         <RealEstateVideos />
