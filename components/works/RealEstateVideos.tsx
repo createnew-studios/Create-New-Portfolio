@@ -1,12 +1,17 @@
 import LongVideos from "./LongVideos";
 
 // Real estate portfolio videos, shown in the studio's preferred order.
-// Each local 16:9 poster is stored in public/realEstateVideos.
+// Local 16:9 posters are stored in public/realEstateVideos; the new project uses its official YouTube poster.
 const realEstateVideos = [
   {
     title: "Real Estate Animation Showreel",
     poster: "/realEstateVideos/real-estate-showreel.jpg",
     url: "https://youtu.be/etUM_GKxEEU",
+  },
+  {
+    title: "Real Estate Map Animation",
+    poster: "https://i.ytimg.com/vi/rf1uyHNC8x8/hqdefault.jpg",
+    url: "https://youtu.be/rf1uyHNC8x8",
   },
   {
     title: "Hawaii Luxury Mansion Showcase",

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Allow only the approved Motion Graphics poster; the existing Next Image
+  // Allow only the approved YouTube posters; the existing Next Image
   // component continues to optimize it at the responsive gallery sizes.
   images: {
     remotePatterns: [
@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "i.ytimg.com",
         pathname: "/vi/CpH_TvgSc5I/hqdefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/rf1uyHNC8x8/hqdefault.jpg",
         search: "",
       },
     ],
