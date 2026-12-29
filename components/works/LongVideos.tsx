@@ -15,6 +15,7 @@ import MediaModal from "./MediaModal";
 type LongVideo = {
   title: string;
   poster: string;
+  posterFallbacks?: string[];
   url: string;
   placeholder?: boolean;
 };

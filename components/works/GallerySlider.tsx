@@ -15,6 +15,7 @@ import {
 export type GalleryItem = {
   title: string;
   poster?: string;
+  posterFallbacks?: string[];
   video?: string;
   preview?: string;
   url?: string;
@@ -28,6 +29,39 @@ type GallerySliderProps = {
   vertical?: boolean;
   onSelect: (index: number) => void;
 };
+
+// Use the original bytes for high-resolution YouTube posters, avoiding a
+// second compression pass. Missing or tiny placeholder images fall back to
+// the next official YouTube size. Local artwork keeps Next Image optimization.
+function GalleryPoster({ item, vertical }: { item: GalleryItem; vertical: boolean }) {
+  const [posterIndex, setPosterIndex] = useState(0);
+  const sources = [item.poster!, ...(item.posterFallbacks ?? [])];
+  const hasFallbacks = Boolean(item.posterFallbacks?.length);
+  const tryNextPoster = () => {
+    setPosterIndex((current) =>
+      current === posterIndex ? Math.min(current + 1, sources.length - 1) : current
+    );
+  };
+
+  return (
+    <Image
+      src={sources[posterIndex]}
+      alt={item.title}
+      fill
+      unoptimized={hasFallbacks}
+      sizes={
+        vertical
+          ? "(max-width: 640px) 44vw, 20vw"
+          : "(max-width: 640px) 85vw, 33vw"
+      }
+      onError={hasFallbacks ? tryNextPoster : undefined}
+      onLoad={hasFallbacks ? (event) => {
+        if (event.currentTarget.naturalWidth < 480) tryNextPoster();
+      } : undefined}
+      className="object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+  );
+}
 
 // ==================== COMPONENT ====================
 
@@ -197,17 +231,7 @@ export default function GallerySlider({
 
               {/* Thumbnail */}
               {item.poster && !(vertical && previewSource) ? (
-                <Image
-                  src={item.poster}
-                  alt={item.title}
-                  fill
-                  sizes={
-                    vertical
-                      ? "(max-width: 640px) 44vw, 20vw"
-                      : "(max-width: 640px) 85vw, 33vw"
-                  }
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                <GalleryPoster key={item.poster} item={item} vertical={vertical} />
               ) : previewSource ? (
                 <video
                   src={vertical ? previewSource : `${previewSource}#t=0.1`}

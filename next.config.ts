@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Allow only the approved YouTube posters; the existing Next Image
-  // component continues to optimize it at the responsive gallery sizes.
+  // Allow only approved YouTube poster URLs, including high-resolution
+  // variants and their official fallback sizes.
   images: {
     remotePatterns: [
       {
@@ -27,6 +27,42 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "i.ytimg.com",
         pathname: "/vi/SWSb0-KKYh4/hqdefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/SWSb0-KKYh4/maxresdefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/SWSb0-KKYh4/sddefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/CpH_TvgSc5I/maxresdefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/CpH_TvgSc5I/sddefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/hmm10HY6Nuc/maxresdefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/hmm10HY6Nuc/sddefault.jpg",
         search: "",
       },
     ],
