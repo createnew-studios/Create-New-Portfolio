@@ -1,6 +1,6 @@
 import LongVideos from "./LongVideos";
 
-// Motion Graphics portfolio, ordered with the newest featured project first.
+// Motion Graphics portfolio, displayed in the studio's preferred order.
 // Prefer YouTube's original maximum-resolution poster; fall back to SD/HQ if unavailable.
 const motionGraphicsVideos = [
   {
@@ -29,6 +29,15 @@ const motionGraphicsVideos = [
       "https://i.ytimg.com/vi/hmm10HY6Nuc/hqdefault.jpg",
     ],
     url: "https://youtu.be/hmm10HY6Nuc",
+  },
+  {
+    title: "Creative Motion Design",
+    poster: "https://i.ytimg.com/vi/9zMTrNP84nc/maxresdefault.jpg",
+    posterFallbacks: [
+      "https://i.ytimg.com/vi/9zMTrNP84nc/sddefault.jpg",
+      "https://i.ytimg.com/vi/9zMTrNP84nc/hqdefault.jpg",
+    ],
+    url: "https://youtu.be/9zMTrNP84nc",
   },
 ];
 

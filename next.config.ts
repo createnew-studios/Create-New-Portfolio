@@ -65,6 +65,24 @@ const nextConfig: NextConfig = {
         pathname: "/vi/hmm10HY6Nuc/sddefault.jpg",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/9zMTrNP84nc/maxresdefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/9zMTrNP84nc/sddefault.jpg",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/9zMTrNP84nc/hqdefault.jpg",
+        search: "",
+      },
     ],
   },
 };
