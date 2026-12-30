@@ -13,13 +13,13 @@ const motionGraphicsVideos = [
     url: "https://youtu.be/SWSb0-KKYh4",
   },
   {
-    title: "Investigative Documentary Motion Graphics",
-    poster: "https://i.ytimg.com/vi/CpH_TvgSc5I/maxresdefault.jpg",
+    title: "Motion Graphics & Visual Storytelling",
+    poster: "https://i.ytimg.com/vi/QxCkPkIOTUM/maxresdefault.jpg",
     posterFallbacks: [
-      "https://i.ytimg.com/vi/CpH_TvgSc5I/sddefault.jpg",
-      "https://i.ytimg.com/vi/CpH_TvgSc5I/hqdefault.jpg",
+      "https://i.ytimg.com/vi/QxCkPkIOTUM/sddefault.jpg",
+      "https://i.ytimg.com/vi/QxCkPkIOTUM/hqdefault.jpg",
     ],
-    url: "https://youtu.be/CpH_TvgSc5I",
+    url: "https://youtu.be/QxCkPkIOTUM",
   },
   {
     title: "Motion Graphics Showcase",
@@ -29,6 +29,15 @@ const motionGraphicsVideos = [
       "https://i.ytimg.com/vi/hmm10HY6Nuc/hqdefault.jpg",
     ],
     url: "https://youtu.be/hmm10HY6Nuc",
+  },
+  {
+    title: "Investigative Documentary Motion Graphics",
+    poster: "https://i.ytimg.com/vi/CpH_TvgSc5I/maxresdefault.jpg",
+    posterFallbacks: [
+      "https://i.ytimg.com/vi/CpH_TvgSc5I/sddefault.jpg",
+      "https://i.ytimg.com/vi/CpH_TvgSc5I/hqdefault.jpg",
+    ],
+    url: "https://youtu.be/CpH_TvgSc5I",
   },
   {
     title: "Creative Motion Design",
