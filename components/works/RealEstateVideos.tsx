@@ -14,9 +14,9 @@ const realEstateVideos = [
     url: "https://youtu.be/rf1uyHNC8x8",
   },
   {
-    title: "Hawaii Luxury Mansion Showcase",
-    poster: "/realEstateVideos/hawaii-luxury-mansion.jpg",
-    url: "https://youtu.be/qnG0L6hT3m0",
+    title: "Property & Neighborhood Mapping",
+    poster: "/realEstateVideos/property-neighborhood-mapping.jpg",
+    url: "https://youtu.be/AVWMoYU1Mbw",
   },
   {
     title: "Aerial Land & Property Boundaries",
@@ -34,9 +34,9 @@ const realEstateVideos = [
     url: "https://youtu.be/Or10lWVEsLc",
   },
   {
-    title: "Property & Neighborhood Mapping",
-    poster: "/realEstateVideos/property-neighborhood-mapping.jpg",
-    url: "https://youtu.be/AVWMoYU1Mbw",
+    title: "Hawaii Luxury Mansion Showcase",
+    poster: "/realEstateVideos/hawaii-luxury-mansion.jpg",
+    url: "https://youtu.be/qnG0L6hT3m0",
   },
   {
     title: "Google Earth Property Visualization",
