@@ -1,3 +1,4 @@
+// Existing browser interaction handlers.
 'use client';
 import { useEffect } from "react";
 

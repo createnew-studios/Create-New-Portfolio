@@ -1,3 +1,4 @@
+// Client feedback carousel, including reserved feedback slots.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

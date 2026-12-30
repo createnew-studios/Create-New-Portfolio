@@ -1,3 +1,4 @@
+// Showreel playback, visibility and saved preferences.
 "use client";
 
 import { useEffect, useRef } from "react";

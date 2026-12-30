@@ -1,3 +1,4 @@
+// Approved YouTube poster URLs.
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

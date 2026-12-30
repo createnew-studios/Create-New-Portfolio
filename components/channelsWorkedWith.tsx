@@ -1,3 +1,4 @@
+// Client logo data and animated collaboration strip.
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
@@ -10,23 +11,23 @@ type Client = {
   wide?: boolean;
 };
 
-// Add more confirmed clients here with their logo saved in /public/clientLogos.
+// Add more confirmed clients here with their logo saved in /public/media/clients.
 const clients: Client[] = [
-  { name: "La Minute Géographie", logo: "/clientLogos/la-minute-geographie.jpg" },
-  { name: "TopQuest", logo: "/clientLogos/topquest.jpg" },
-  { name: "Geo Vantra", logo: "/clientLogos/geovantra.jpg" },
-  { name: "Lifemap Insights", logo: "/clientLogos/life-map-insights.jpg" },
-  { name: "Atlanta Track Club", logo: "/clientLogos/atlanta-track-club.jpg" },
-  { name: "Glore", logo: "/clientLogos/glore.jpg" },
-  { name: "Unmapped Geography", logo: "/clientLogos/unmappedgeo.jpg" },
+  { name: "La Minute Géographie", logo: "/media/clients/la-minute-geographie.jpg" },
+  { name: "TopQuest", logo: "/media/clients/topquest.jpg" },
+  { name: "Geo Vantra", logo: "/media/clients/geo-vantra.jpg" },
+  { name: "Lifemap Insights", logo: "/media/clients/life-map-insights.jpg" },
+  { name: "Atlanta Track Club", logo: "/media/clients/atlanta-track-club.jpg" },
+  { name: "Glore", logo: "/media/clients/glore.jpg" },
+  { name: "Unmapped Geography", logo: "/media/clients/unmapped-geography.jpg" },
   {
     name: "Rob Cook",
     company: "Eleventh Hour Motion Pictures",
-    logo: "/clientLogos/eleventh-hour-motion-pictures.png",
+    logo: "/media/clients/eleventh-hour-motion-pictures.png",
     wide: true,
   },
-  { name: "Talk Of The Globe", logo: "/clientLogos/talk-of-the-globe.jpg" },
-  { name: "The Hidden Atlas", logo: "/clientLogos/the-hidden-atlas.jpg" },
+  { name: "Talk Of The Globe", logo: "/media/clients/talk-of-the-globe.jpg" },
+  { name: "The Hidden Atlas", logo: "/media/clients/the-hidden-atlas.jpg" },
 ];
 
 export default function ChannelsWorkedWith() {

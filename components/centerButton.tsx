@@ -1,3 +1,4 @@
+// Shared centered section label.
 
 export default function CenterButton({name}: {name: string}) {
     return (

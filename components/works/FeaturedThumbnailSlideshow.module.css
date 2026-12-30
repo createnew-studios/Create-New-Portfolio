@@ -1,3 +1,4 @@
+/* Homepage thumbnail slideshow timing and presentation. */
 /* Six four-second slots: three seconds at rest, one second sliding right to left.
    The track is one card wide; each child occupies exactly that width.
    The seventh frame repeats the first, so the animation restarts without a jump. */

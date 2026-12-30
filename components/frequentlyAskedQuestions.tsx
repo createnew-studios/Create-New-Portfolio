@@ -1,3 +1,4 @@
+// Audience-specific FAQ data and accordions.
 "use client";
 
 import { useState } from "react";

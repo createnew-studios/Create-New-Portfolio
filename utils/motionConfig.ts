@@ -1,3 +1,4 @@
+// Reusable Framer Motion entrance variants.
 import { Variants } from "framer-motion";
 
 export const cardVariants: Variants = {

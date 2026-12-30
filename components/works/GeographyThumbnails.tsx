@@ -1,3 +1,4 @@
+// Geography gallery data, movement and manual browsing.
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
@@ -6,44 +7,44 @@ import { ChevronLeft, ChevronRight, Maximize } from "lucide-react";
 import GeographyThumbnailModal from "./GeographyThumbnailModal";
 
 // ==================== THUMBNAIL DATA ====================
-// Keep matching WebP filenames in public/geographyThumbnails/preview and /full.
+// Keep matching WebP filenames in public/media/works/geography-thumbnails/preview and /full.
 // Preview files are lightweight 640 × 360 copies; full files retain original quality.
 // Array order determines browsing order; descriptive titles are used for accessibility.
 const thumbnails = [
-  { slug: "geography-thumbnail-01", title: "Aral Sea" },
-  { slug: "geography-thumbnail-02", title: "China’s Big Gamble" },
-  { slug: "geography-thumbnail-03", title: "Did Hungary Really Change?" },
-  { slug: "geography-thumbnail-04", title: "Indiana Is Insane" },
-  { slug: "geography-thumbnail-05", title: "Argentina Is Extreme" },
-  { slug: "geography-thumbnail-06", title: "North Korea – Red Map" },
-  { slug: "geography-thumbnail-07", title: "North Korea – Orange Map" },
-  { slug: "geography-thumbnail-08", title: "Italy’s UNESCO Sites" },
-  { slug: "geography-thumbnail-09", title: "France" },
-  { slug: "geography-thumbnail-10", title: "Egypt – 97% Empty" },
-  { slug: "geography-thumbnail-11", title: "The First World War" },
-  { slug: "geography-thumbnail-12", title: "Second World War" },
-  { slug: "geography-thumbnail-13", title: "Lake Victoria" },
-  { slug: "geography-thumbnail-14", title: "Iran – Orange Map" },
-  { slug: "geography-thumbnail-15", title: "Iran – Green Map" },
-  { slug: "geography-thumbnail-16", title: "America" },
-  { slug: "geography-thumbnail-17", title: "Japan" },
-  { slug: "geography-thumbnail-18", title: "Five Regions of Asia" },
-  { slug: "geography-thumbnail-19", title: "Uruguay" },
-  { slug: "geography-thumbnail-20", title: "Gaza Strip" },
-  { slug: "geography-thumbnail-21", title: "28 Geography Facts" },
-  { slug: "geography-thumbnail-22", title: "Tennessee" },
-  { slug: "geography-thumbnail-23", title: "Transnistria" },
-  { slug: "geography-thumbnail-24", title: "Canada" },
-  { slug: "geography-thumbnail-25", title: "15 Geography Facts" },
-  { slug: "geography-thumbnail-26", title: "Alaska" },
-  { slug: "geography-thumbnail-27", title: "Michigan" },
-  { slug: "geography-thumbnail-28", title: "Transylvania" },
-  { slug: "geography-thumbnail-29", title: "Virginia" },
-  { slug: "geography-thumbnail-30", title: "Nebraska Is Insane" },
+  { slug: "aral-sea", title: "Aral Sea" },
+  { slug: "chinas-big-gamble", title: "China’s Big Gamble" },
+  { slug: "did-hungary-really-change", title: "Did Hungary Really Change?" },
+  { slug: "indiana-is-insane", title: "Indiana Is Insane" },
+  { slug: "argentina-is-extreme", title: "Argentina Is Extreme" },
+  { slug: "north-korea-red-map", title: "North Korea – Red Map" },
+  { slug: "north-korea-orange-map", title: "North Korea – Orange Map" },
+  { slug: "italys-unesco-sites", title: "Italy’s UNESCO Sites" },
+  { slug: "france", title: "France" },
+  { slug: "egypt-97-empty", title: "Egypt – 97% Empty" },
+  { slug: "the-first-world-war", title: "The First World War" },
+  { slug: "second-world-war", title: "Second World War" },
+  { slug: "lake-victoria", title: "Lake Victoria" },
+  { slug: "iran-orange-map", title: "Iran – Orange Map" },
+  { slug: "iran-green-map", title: "Iran – Green Map" },
+  { slug: "america", title: "America" },
+  { slug: "japan", title: "Japan" },
+  { slug: "five-regions-of-asia", title: "Five Regions of Asia" },
+  { slug: "uruguay", title: "Uruguay" },
+  { slug: "gaza-strip", title: "Gaza Strip" },
+  { slug: "28-geography-facts", title: "28 Geography Facts" },
+  { slug: "tennessee", title: "Tennessee" },
+  { slug: "transnistria", title: "Transnistria" },
+  { slug: "canada", title: "Canada" },
+  { slug: "15-geography-facts", title: "15 Geography Facts" },
+  { slug: "alaska", title: "Alaska" },
+  { slug: "michigan", title: "Michigan" },
+  { slug: "transylvania", title: "Transylvania" },
+  { slug: "virginia", title: "Virginia" },
+  { slug: "nebraska-is-insane", title: "Nebraska Is Insane" },
 ];
 
 // ==================== CAROUSEL SETTINGS ====================
-const assetRoot = "/geographyThumbnails";
+const assetRoot = "/media/works/geography-thumbnails";
 const speed = 48; // CSS pixels per second; higher = faster right-to-left movement.
 const manualPauseMs = 1200; // Resume after manual browsing settles.
 

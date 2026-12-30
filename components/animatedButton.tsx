@@ -1,3 +1,4 @@
+// Shared animated call-to-action link.
 import { ArrowRight } from "lucide-react";
 import type { MouseEventHandler } from "react";
 

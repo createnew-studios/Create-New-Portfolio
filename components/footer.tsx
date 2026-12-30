@@ -1,3 +1,4 @@
+// Shared footer and social navigation.
 
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -55,7 +56,7 @@ export default function Footer({ id }: { id: string }) {
 
             <div className="flex items-center gap-4">
               <Image
-                src="/CnLogo1.png"
+                src="/media/brand/create-new-logo.png"
                 alt="Create New Logo"
                 width={160}
                 height={60}

@@ -1,3 +1,4 @@
+// Homepage slideshow using shared geography artwork.
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -9,12 +10,12 @@ import cardStyles from "../selectedWorkCard.module.css";
 // Reuse the lightweight 640 × 360 gallery previews; never load full-size artwork here.
 // Display order follows the six examples selected for the homepage.
 export const featuredThumbnails = [
-  { slug: "geography-thumbnail-08", title: "Italy’s UNESCO Sites" },
-  { slug: "geography-thumbnail-10", title: "Egypt – 97% Empty" },
-  { slug: "geography-thumbnail-13", title: "Lake Victoria" },
-  { slug: "geography-thumbnail-02", title: "China’s Big Gamble" },
-  { slug: "geography-thumbnail-30", title: "Nebraska Is Insane" },
-  { slug: "geography-thumbnail-20", title: "Gaza Strip" },
+  { slug: "italys-unesco-sites", title: "Italy’s UNESCO Sites" },
+  { slug: "egypt-97-empty", title: "Egypt – 97% Empty" },
+  { slug: "lake-victoria", title: "Lake Victoria" },
+  { slug: "chinas-big-gamble", title: "China’s Big Gamble" },
+  { slug: "nebraska-is-insane", title: "Nebraska Is Insane" },
+  { slug: "gaza-strip", title: "Gaza Strip" },
 ];
 const frames = [...featuredThumbnails, featuredThumbnails[0]]; // Repeat the first frame to wrap seamlessly.
 
@@ -94,7 +95,7 @@ export default function FeaturedThumbnailSlideshow({ active, onSelect }: { activ
           {frames.map((item, index) => (
             <span key={item.slug + "-" + index} data-thumbnail-index={index % featuredThumbnails.length} className="relative block h-full w-full shrink-0">
               <Image
-                src={`/geographyThumbnails/preview/${item.slug}.webp`}
+                src={`/media/works/geography-thumbnails/preview/${item.slug}.webp`}
                 alt=""
                 fill
                 unoptimized

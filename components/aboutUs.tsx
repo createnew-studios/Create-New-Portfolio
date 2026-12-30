@@ -1,3 +1,4 @@
+// Studio owner profiles and responsive cards.
 
 "use client";
 
@@ -9,14 +10,14 @@ const OWNERS = [
   {
     name: "Md Javed Akhtar",
     role: "Owner",
-    image: "/ownerImages/javedImage.jpg",
+    image: "/media/team/javed.jpg",
     email: "createnew.reach@gmail.com",
     instagram: "https://www.instagram.com/create__new4",
   },
   {
     name: "Ishan Srivastava",
     role: "Owner",
-    image: "/ownerImages/ishanImage.jpg",
+    image: "/media/team/ishan.jpg",
     email: "createnew.reach@gmail.com",
     instagram: "https://www.instagram.com/create__new4",
   },

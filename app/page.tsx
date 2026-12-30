@@ -1,3 +1,4 @@
+// Home page composition and section anchors.
 import AboutOwners from "@/components/aboutUs";
 import ContactForm from "@/components/contactSection";
 import Footer from "@/components/footer";

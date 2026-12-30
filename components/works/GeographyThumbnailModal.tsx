@@ -1,3 +1,4 @@
+// Shared full-resolution geography artwork viewer.
 "use client";
 
 import Image from "next/image";
@@ -33,7 +34,7 @@ export default function GeographyThumbnailModal({
         <div className="relative aspect-video w-full bg-black">
           <Image
             key={item.slug}
-            src={`/geographyThumbnails/full/${item.slug}.webp`}
+            src={`/media/works/geography-thumbnails/full/${item.slug}.webp`}
             alt={item.title}
             fill
             unoptimized
