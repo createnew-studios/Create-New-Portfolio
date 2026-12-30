@@ -46,11 +46,6 @@ const longVideos: LongVideo[] = [
     poster: "/longVideos/glore-water-shortage.jpg",
     url: "https://youtu.be/VbqgUB5hdr8",
   },
-  {
-    title: "Operation Sindoor: Storytelling Through Maps",
-    poster: "/longVideos/operation-sindoor.jpg",
-    url: "https://youtu.be/FYPZ2KGh1t4",
-  },
 ];
 
 // ==================== YOUTUBE ID HELPER ====================
