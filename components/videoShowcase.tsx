@@ -1,3 +1,4 @@
+// Homepage Selected Works data, previews and project modals.
 
 "use client";
 
@@ -28,33 +29,33 @@ const VIDEOS: VideoItem[] = [
     title: "Congo Documentary Map Animation",
     description: "Map-based visual storytelling for La Minute Géographie’s documentary on the Congo.",
     // Silent, lightweight one-minute preview from the studio’s supplied footage.
-    videoSrc: "/videoEditingService/congo-documentary-preview.mp4",
+    videoSrc: "/media/selected-works/congo-documentary-preview.mp4",
     youtubeUrl: "https://youtu.be/HYQ4qJeYF38",
-    poster: "/videoEditingService/congo-documentary-poster.jpg",
+    poster: "/media/selected-works/congo-documentary-poster.jpg",
   },
   {
     // Lightweight first-minute loop; full film opens in the shared video modal.
     id: "atlanta-marathon",
     title: "Marathon Route Animation",
     description: "Animated Atlanta marathon course with aerial maps, landmarks and elevation profiles.",
-    videoSrc: "/videoEditingService/atlanta-marathon-preview.mp4",
+    videoSrc: "/media/selected-works/atlanta-marathon-preview.mp4",
     youtubeUrl: "https://youtu.be/7CM8A44kArU",
-    poster: "/videoEditingService/atlanta-marathon-poster.jpg",
+    poster: "/media/selected-works/atlanta-marathon-poster.jpg",
   },
   {
     id: "hawaii-luxury-mansion",
     title: "Real Estate Animation",
     description: "Cinematic property visuals and animated location maps for a luxury Hawaii mansion.",
-    videoSrc: "/videoEditingService/hawaii-luxury-mansion-preview.mp4",
+    videoSrc: "/media/selected-works/hawaii-luxury-mansion-preview.mp4",
     youtubeUrl: "https://youtu.be/qnG0L6hT3m0",
-    poster: "/realEstateVideos/hawaii-luxury-mansion.jpg",
+    poster: "/media/works/real-estate/hawaii-luxury-mansion.jpg",
   },
   {
     id: "map-animation",
     title: "Map Animation",
     description: "Custom geographic storytelling with cinematic map motion.",
     // Silent 60-second preview; the full film opens through the YouTube modal.
-    videoSrc: "/videoEditingService/map-animation-preview.mp4",
+    videoSrc: "/media/selected-works/map-animation-preview.mp4",
     youtubeUrl: "https://youtu.be/_89YYh8vEWQ",
   },
   {
@@ -62,9 +63,9 @@ const VIDEOS: VideoItem[] = [
     id: "fansy-map-animation",
     title: "Fansy Map Animation",
     description: "Expressive geography storytelling with cinematic map motion inspired by GeoGlobeTales.",
-    videoSrc: "/videoEditingService/fansy-map-animation-preview.mp4",
+    videoSrc: "/media/selected-works/fancy-map-animation-preview.mp4",
     youtubeUrl: "https://youtu.be/HraZwPDYzVE",
-    poster: "/videoEditingService/fansy-map-animation-poster.jpg",
+    poster: "/media/selected-works/fancy-map-animation-poster.jpg",
   },
 ];
 

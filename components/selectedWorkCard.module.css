@@ -1,3 +1,4 @@
+/* Shared glass-card surface and hover styling. */
 /* Shared Selected Works glass card — inspired by the existing Contact cards.
    Only the translucent surface is blurred; text, artwork and video stay sharp.
    Sizing and snapping remain in the carousel components. */

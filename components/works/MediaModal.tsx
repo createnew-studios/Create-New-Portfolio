@@ -1,3 +1,4 @@
+// Shared modal, keyboard navigation and playback restoration.
 
 "use client";
 

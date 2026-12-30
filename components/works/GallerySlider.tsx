@@ -1,3 +1,4 @@
+// Reusable gallery carousel, poster fallbacks and visible previews.
 
 "use client";
 

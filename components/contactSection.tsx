@@ -1,3 +1,4 @@
+// Contact methods, social links, copy controls and message form.
 
 "use client";
 

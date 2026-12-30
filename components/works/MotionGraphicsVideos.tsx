@@ -1,3 +1,4 @@
+// Motion graphics data and official YouTube poster variants.
 import LongVideos from "./LongVideos";
 
 // Motion Graphics portfolio, displayed in the studio's preferred order.

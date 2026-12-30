@@ -1,3 +1,4 @@
+// Opt-in one-time scroll entrance.
 "use client";
 
 import { useEffect } from "react";

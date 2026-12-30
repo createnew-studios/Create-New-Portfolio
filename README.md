@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Create New — portfolio maintenance
 
-## Getting Started
+This repository contains the existing Next.js portfolio. The home page is `app/page.tsx`; the Works page is `app/works/page.tsx`. The shared layout and navigation are in `app/layout.tsx` and `components/topbar.tsx`.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+node scripts/check-media.mjs
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to make edits
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Home Selected Works: `components/videoShowcase.tsx`
+- Client logos and testimonials: `components/channelsWorkedWith.tsx`, `components/clientTestimonials.tsx`
+- Contact and FAQ: `components/contactSection.tsx`, `components/frequentlyAskedQuestions.tsx`
+- Works: `components/works/ShortVideos.tsx`, `LongVideos.tsx`, `DocumentaryMapVideos.tsx`, `MotionGraphicsVideos.tsx`, `RealEstateVideos.tsx`, `GeographyThumbnails.tsx`
+- Homepage thumbnail slideshow: `components/works/FeaturedThumbnailSlideshow.tsx`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Keep the existing data-array order unless a project order change is requested. The shared carousel and modal components control playback; change video data rather than duplicating those components.
 
-## Learn More
+## Media layout
 
-To learn more about Next.js, take a look at the following resources:
+All local portfolio assets live in `public/media/`:
+- `brand/`: studio logo
+- `team/`: owner portraits
+- `clients/`: client logos
+- `selected-works/`: lightweight home preview clips and their posters
+- `works/shorts/{previews,full}/`: matching clip names, with the original full version and light preview preserved
+- `works/long-form/`, `works/documentary-maps/`, `works/real-estate/`: gallery posters
+- `works/geography-thumbnails/{preview,full}/`: matching descriptive WebP names, lightweight preview and full-quality artwork
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use lower-case kebab-case filenames. Do not recompress or replace a full-resolution image when updating only its preview. Motion Graphics and some Real Estate cards use YouTube-hosted posters; keep their approved poster URLs in `next.config.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [the migration log](docs/asset-migration.md) for the exact old-to-new file paths and retired files. The previous commit is retained in Git history.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before merging maintenance changes, run the media check and a production build, then verify Home and Works in a preview deployment: navigation, responsive layout, showreel, selected-work cards, thumbnail slideshow/gallery and full view, all work video modals, testimonials, contact and FAQ. Public asset URLs changed during the reorganization; any external direct links to old assets should be updated.

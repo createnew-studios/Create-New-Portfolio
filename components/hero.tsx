@@ -1,3 +1,4 @@
+// Homepage hero layout and scroll-driven motion.
 // "use client";
 
 // import { useEffect, useLayoutEffect, useRef } from "react";

@@ -1,3 +1,4 @@
+// Responsive navigation and active-section tracking.
 
 "use client";
 
@@ -159,7 +160,7 @@ export default function TopBar() {
           aria-label="Go to homepage"
         >
           <Image
-            src="/CnLogo1.png"
+            src="/media/brand/create-new-logo.png"
             alt="Logo"
             width={160}
             height={60}

@@ -1,3 +1,4 @@
+// Shared YouTube project gallery and in-page player.
 
 "use client";
 
@@ -33,17 +34,17 @@ const longVideos: LongVideo[] = [
   {
     // Reuse the homepage poster to avoid duplicating the image asset.
     title: "Pourquoi la guerre du Congo ne finit jamais ?",
-    poster: "/videoEditingService/congo-documentary-poster.jpg",
+    poster: "/media/selected-works/congo-documentary-poster.jpg",
     url: "https://youtu.be/HYQ4qJeYF38",
   },
   {
     title: "La frontière la plus dangereuse d’Europe se trouve en Afrique",
-    poster: "/longVideos/gabriel-border.jpg",
+    poster: "/media/works/long-form/africa-europe-border.jpg",
     url: "https://youtu.be/BcffUpDw7_Q",
   },
   {
     title: "35 Years Left: The Truth About the U.S. Water Shortage",
-    poster: "/longVideos/glore-water-shortage.jpg",
+    poster: "/media/works/long-form/us-water-shortage.jpg",
     url: "https://youtu.be/VbqgUB5hdr8",
   },
 ];
