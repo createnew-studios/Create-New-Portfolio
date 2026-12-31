@@ -71,6 +71,7 @@ export default function ContactForm() {
     e.preventDefault();
 
     if (isSubmitting) return;
+    const website = String(new FormData(e.currentTarget).get("website") ?? "");
 
     setIsSubmitting(true);
     setError("");
@@ -78,7 +79,7 @@ export default function ContactForm() {
 
     try {
       const response = await fetch(
-        "https://www.form-to-email.com/api/s/ZlZk3lJGEN95",
+        "/api/contact",
         {
           method: "POST",
           headers: {
@@ -88,6 +89,7 @@ export default function ContactForm() {
             email: email.trim(),
             name: name.trim(),
             message: message.trim(),
+            website,
           }),
         }
       );
@@ -303,6 +305,10 @@ export default function ContactForm() {
 
               {/* Contact Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
+                <div hidden aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
 
                 {/* Name */}
                 <div className="space-y-2">
