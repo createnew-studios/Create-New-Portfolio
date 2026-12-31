@@ -154,7 +154,7 @@ export default function Footer({ id }: { id: string }) {
         <div data-reveal="fade" className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
 
           <p className="text-xs tracking-wide text-white/40">
-            © {new Date().getFullYear()} Create New. All rights reserved.
+            © {new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date())} Create New. All rights reserved.
           </p>
 
 
