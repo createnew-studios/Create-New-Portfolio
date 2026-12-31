@@ -15,6 +15,10 @@ const reviews: Review[] = [
     "name": "Cenglish"
   },
   {
+    "quote": "Impressive work.",
+    "name": "Rob Cook"
+  },
+  {
     "quote": "Professional and fast!",
     "name": "Alex Tamas"
   },
@@ -61,10 +65,6 @@ const reviews: Review[] = [
   {
     "quote": "Really impressed with the balance between cinematic presentation and geographical clarity. The animations helped make the story more immersive.",
     "name": "The Hidden Atlas"
-  },
-  {
-    "quote": "Impressive work.",
-    "name": "Rob Cook"
   }
 ];
 
