@@ -1,7 +1,7 @@
 // Root layout and persistent navigation.
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { siteName, siteUrl, siteDescription, socialImage } from "@/utils/siteMetadata";
+import { siteName, siteUrl, siteDescription, socialDescription, socialImage } from "@/utils/siteMetadata";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
     siteName,
     url: "/",
     title: siteName,
-    description: siteDescription,
+    description: socialDescription,
     locale: "en_US",
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
-    description: siteDescription,
+    description: socialDescription,
     images: [socialImage],
   },
 };

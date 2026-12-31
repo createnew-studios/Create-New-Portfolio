@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     siteName,
     url: "/works",
     title: "Selected Work | Create New Studio",
-    description: worksDescription,
+    description: "Explore our map animation & motion graphics portfolio.",
     locale: "en_US",
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Selected Work | Create New Studio",
-    description: worksDescription,
+    description: "Explore our map animation & motion graphics portfolio.",
     images: [socialImage],
   },
 };

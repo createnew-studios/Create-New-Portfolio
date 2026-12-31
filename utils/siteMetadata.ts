@@ -3,11 +3,13 @@ export const siteName = "Create New Studio";
 export const siteUrl = "https://createnew.studio";
 export const siteDescription = "Create New Studio crafts cinematic map animations, motion graphics, documentary video editing, real estate animations and geography thumbnails for creators and brands.";
 
+export const socialDescription = "Map animation & motion graphics studio.";
+
 export const socialImage = {
-  url: "/media/brand/social-preview.jpg",
+  url: "/media/brand/social-preview.jpg?v=2",
   width: 1200,
   height: 630,
-  alt: "Create New Studio — map animation and motion graphics, with a sample animated map.",
+  alt: "Create New Studio logo and studio name — map animation and motion graphics.",
 };
 
 export const organization = {
