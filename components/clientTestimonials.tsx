@@ -6,65 +6,52 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import styles from "./clientTestimonials.module.css";
 
-type Review = { quote?: string; name: string; detail?: string };
+type Review = { quote?: string; name: string };
 
 // Add the remaining clients' approved feedback when it is received.
 const reviews: Review[] = [
   {
     "quote": "Great job!! 10/10 would recommend. Can't wait to work more with him. Did exactly what I asked and took the time to get to know my vision for the project. He even did multiple revisions to make sure I was happy. Could not be more pleased with this work!",
-    "name": "cenglish972",
-    "detail": "On Fiverr"
+    "name": "Cenglish"
   },
   {
     "quote": "Professional and fast!",
-    "name": "alextamas2024",
-    "detail": "On Fiverr"
+    "name": "Alex Tamas"
   },
   {
     "quote": "very good work, and active communication",
-    "name": "alilmi",
-    "detail": "On Fiverr"
+    "name": "Alilmi"
   },
   {
     "quote": "Great experience everything delivered on time and with details.",
-    "name": "kosmet",
-    "detail": "On Fiverr"
+    "name": "Kosmet"
   },
   {
-    "name": "Hasnain",
-    "detail": "TopQuest"
+    "name": "TopQuest"
   },
   {
-    "name": "Gabriel Villaret",
-    "detail": "La Minute Géographie"
+    "name": "La Minute Géographie"
   },
   {
-    "name": "Shabaaz",
-    "detail": "Glore"
+    "name": "Glore"
   },
   {
-    "name": "Geo Vantra",
-    "detail": "YouTube"
+    "name": "Geo Vantra"
   },
   {
-    "name": "Lifemap Insights",
-    "detail": "YouTube"
+    "name": "Lifemap Insights"
   },
   {
-    "name": "Atlanta Track Club",
-    "detail": "YouTube"
+    "name": "Atlanta Track Club"
   },
   {
-    "name": "Unmapped Geography",
-    "detail": "YouTube"
+    "name": "Unmapped Geography"
   },
   {
-    "name": "Talk Of The Globe",
-    "detail": "YouTube"
+    "name": "Talk of the Globe"
   },
   {
-    "name": "The Hidden Atlas",
-    "detail": "YouTube"
+    "name": "The Hidden Atlas"
   }
 ];
 
@@ -86,9 +73,6 @@ function ReviewContent({ item }: { item: Review }) {
       )}
       <div className="mt-4 border-t border-[#A9C0BB]/20 pt-3 text-xs leading-snug">
         <p className="font-semibold text-[#F4EFE6]">{item.name}</p>
-        {item.detail && (
-          <p className="mt-0.5 font-normal text-[#A9C0BB]">{item.detail}</p>
-        )}
       </div>
     </>
   );
