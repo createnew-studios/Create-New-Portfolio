@@ -6,13 +6,24 @@ import { Plus } from "lucide-react";
 
 // ==================== FAQ DATA ====================
 // Add, remove or edit question/answer pairs in the appropriate category.
-type Question = { question: string; answer: string };
+type Question = { question: string; answer: string; bullets?: string[] };
 type Category = "creators" | "realEstate";
 
 const categories: { id: Category; label: string }[] = [
   { id: "creators", label: "For Content Creators" },
   { id: "realEstate", label: "For Real Estate" },
 ];
+
+// Shared milestone policy keeps the payment terms identical in both FAQ tabs.
+const paymentTerms: Question = {
+  question: "What are our payment terms?",
+  answer: "We typically follow a three-stage milestone payment structure:",
+  bullets: [
+    "One-third before starting the project.",
+    "One-third when the project is halfway complete.",
+    "The remaining one-third upon project completion.",
+  ],
+};
 
 const questions: Record<Category, Question[]> = {
   // Existing documentary and motion graphics FAQs.
@@ -61,65 +72,67 @@ const questions: Record<Category, Question[]> = {
       question: "What payment methods do we accept?",
       answer: "We accept payments through PayPal and Payoneer.",
     },
-    {
-      question: "What are our payment terms?",
-      answer: "We typically follow a three-stage milestone payment structure: one-third before starting the project, one-third when the project is halfway complete, and the remaining one-third upon project completion. This ensures a transparent and manageable workflow for both parties.",
-    },
+    paymentTerms,
     {
       question: "How do we price our projects?",
       answer: "Our pricing depends on the project's scope, complexity, visual style and delivery timeline. We provide a custom quote after reviewing the project requirements.",
     },
   ],
 
-  // Real estate FAQs — inspired by common questions from property marketing clients.
+  // Real estate FAQs: project requirements, visual services and studio policies.
   realEstate: [
     {
-      question: "Can you incorporate my existing drone footage?",
-      answer: "Share your aerial footage and the details you want to highlight. We can review the clips and plan how to integrate map animations, labels and property overlays.",
+      question: "Can we use existing drone footage?",
+      answer: "Yes. We can enhance existing drone footage with animated property boundaries, location markers, labels, nearby landmarks and motion graphics.",
     },
     {
-      question: "Can you create a property animation without drone footage?",
-      answer: "Yes. A map-based location animation can present the property, surrounding area and nearby points of interest even without aerial footage.",
+      question: "Can we create animations without drone footage?",
+      answer: "Absolutely! We use Google Earth Studio and map animation tools to create cinematic property and location visualizations without requiring drone footage.",
     },
     {
-      question: "What information do you need to get started?",
-      answer: "Send the property address or map pin, any available footage or photos, key locations to highlight, branding assets, preferred video format and your deadline.",
+      question: "What do we need to get started?",
+      answer: "We require the property address or Google Maps pin, available footage or images, property boundaries, key locations to highlight and any preferred visual references.",
     },
     {
-      question: "Can you match my brokerage branding and listing requirements?",
-      answer: "Yes. Share your logo, colors, fonts and any MLS or listing guidelines. We can tailor the visuals to the supplied specifications for your review before publishing.",
+      question: "How accurate are our property boundaries?",
+      answer: "We use the supplied property maps, parcel outlines and boundary references to create accurate visual representations. Our boundary overlays are intended for marketing purposes and are not a substitute for an official land survey.",
     },
     {
-      question: "How do you determine property boundaries?",
-      answer: "We work from the property maps, parcel outlines or boundary references you provide. Animation overlays are illustrative and should not be treated as a legal property survey.",
+      question: "What is our typical turnaround time?",
+      answer: "Turnaround time depends on the project's complexity, footage availability and animation requirements. We confirm an estimated delivery schedule before starting.",
     },
     {
-      question: "Can you combine animated maps with drone overlays?",
-      answer: "Share your footage and creative direction so we can plan transitions between maps and aerial views, with location markers, labels and boundary highlights where suitable.",
+      question: "Can we combine map animations with drone footage?",
+      answer: "Yes. We can seamlessly combine animated maps and drone footage to showcase property boundaries, surrounding locations and geographical context.",
     },
     {
-      question: "Can you highlight nearby amenities and transport links?",
-      answer: "Yes. We can showcase relevant roads, transit connections, schools, commercial areas and other nearby landmarks based on the details you provide.",
+      question: "Can we highlight nearby amenities and landmarks?",
+      answer: "Absolutely! We can highlight highways, schools, hospitals, airports, shopping centers and other relevant points of interest surrounding the property.",
     },
     {
-      question: "How long will my real estate animation take?",
-      answer: "Timing depends on the animation length, complexity, available footage and revision needs. We will discuss a realistic delivery schedule once we have your brief.",
+      question: "What is our revision policy?",
+      answer: "We offer three free rounds of revisions per project within the agreed scope. Additional revisions or changes requested after final delivery can be accommodated at an hourly rate or through a custom revision package.",
     },
     {
-      question: "Can I request revisions after receiving the animation?",
-      answer: "We can discuss revisions and the scope of any additional changes before starting, so the process is clear for both sides.",
+      question: "How do we deliver the final files?",
+      answer: "We deliver final files through Google Drive in the agreed resolution, aspect ratio and file format. Alternative file-sharing platforms can also be arranged if preferred.",
     },
     {
-      question: "What formats are available for final delivery?",
-      answer: "Tell us where you intend to publish the video, such as a listing platform, website or social media. We can agree on the appropriate resolution, aspect ratio and delivery format.",
+      question: "Can we provide editable project files?",
+      answer: "Yes. Editable project files can be provided upon request for an additional charge. Please let us know before we begin the project.",
     },
     {
-      question: "How much does a real estate animation cost?",
-      answer: "Each project is quoted based on its scope, animation style, duration and the materials provided. Send us your brief for a custom quote.",
+      question: "What payment methods do we accept?",
+      answer: "We accept payments through PayPal and Payoneer.",
+    },
+    paymentTerms,
+    {
+      question: "How do we price real estate animations?",
+      answer: "Our pricing depends on the project's complexity, animation style, duration and available footage. We provide a custom quote after reviewing the project requirements.",
     },
     {
-      question: "How do payments work?",
-      answer: "Payment terms and available payment methods are confirmed when we agree on the project quote.",
+      question: "What types of properties do we work with?",
+      answer: "We create animations for residential properties, luxury homes, vacant land, commercial properties and property developments.",
     },
   ],
 };
@@ -189,7 +202,7 @@ export default function FrequentlyAskedQuestions() {
             key={category}
             className="divide-y divide-[#A9C0BB]/20 border-t border-[#A9C0BB]/20"
           >
-            {questions[category].map(({ question, answer }, i) => {
+            {questions[category].map(({ question, answer, bullets }, i) => {
               const answerId = `faq-answer-${category}-${i}`;
               const expanded = open === i;
 
@@ -211,7 +224,17 @@ export default function FrequentlyAskedQuestions() {
                     </button>
                   </h3>
                   <div id={answerId} hidden={!expanded} className="pb-6 leading-relaxed text-[#A9C0BB]">
-                    {answer}
+                    {bullets?.length ? (
+                      <>
+                        <p>{answer}</p>
+                        {/* Use semantic list markup for answers with separate steps. */}
+                        <ul className="mt-3 list-disc space-y-1 pl-6">
+                          {bullets.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : answer}
                   </div>
                 </div>
               );
