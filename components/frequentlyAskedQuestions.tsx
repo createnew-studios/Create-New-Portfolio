@@ -18,50 +18,56 @@ const questions: Record<Category, Question[]> = {
   // Existing documentary and motion graphics FAQs.
   creators: [
     {
-      question: "What software do you use?",
-      answer: "We use Adobe After Effects, Premiere Pro and Photoshop, plus specialized mapping tools where needed.",
+      question: "What software do we use?",
+      answer: "We use Adobe After Effects, Premiere Pro, Illustrator and Photoshop.",
     },
     {
-      question: "Do you work with GEOlayers 3?",
-      answer: "Yes. We use GEOlayers 3 with After Effects to create animated maps, routes, labels and borders.",
+      question: "Do we work with GEOlayers 3 and Google Earth Studio?",
+      answer: "Yes! We use both GEOlayers 3 and Google Earth Studio to create cinematic map animations, geographical visualizations and immersive aerial sequences.",
     },
     {
-      question: "Can you create custom map styles?",
-      answer: "Yes. Share visual references or your brand palette and we'll explore a custom map style for your project.",
+      question: "Can we create custom map styles?",
+      answer: "Yes. We create custom map styles using MapTiler and Mapbox. Simply share your visual references and preferred color palette, and we'll design a map style tailored to the project.",
     },
     {
-      question: "Do you provide documentary-style video editing?",
-      answer: "Yes. Our studio works on documentary editing, cinematic map sequences, motion graphics and explainers.",
+      question: "Do we provide documentary-style video editing?",
+      answer: "Absolutely! We specialize in documentary-style video editing, cinematic map animations, motion graphics and visual storytelling.",
     },
     {
-      question: "Can you work with an existing script?",
-      answer: "Yes. We can design animations and edit sequences to match your script, voiceover and creative direction.",
-    },
-    {
-      question: "What is your typical turnaround time?",
+      question: "What is our typical turnaround time?",
       answer: "Timelines depend on the project scope and revision needs. Tell us your brief and deadline to discuss a schedule.",
     },
     {
-      question: "Do you offer ongoing monthly collaborations?",
-      answer: "Yes. We welcome both individual projects and ongoing collaborations with channels and creative teams.",
+      question: "Can we provide project files?",
+      answer: "Yes. Editable project files can be provided upon request for an additional charge. Please let us know before we begin the project.",
     },
     {
-      question: "Can you provide project files?",
-      answer: "Let us know what editable deliverables you require so we can discuss source-file availability before starting.",
-    },
-
-    // Geography and YouTube thumbnail FAQs.
-    {
-      question: "Do you design YouTube thumbnails?",
-      answer: "Yes. We create custom thumbnails for geography, history, documentary and educational content.",
+      question: "Do we design YouTube thumbnails?",
+      answer: "Yes. We specialize exclusively in designing geography-related YouTube thumbnails.",
     },
     {
-      question: "Can you match my channel's thumbnail style?",
-      answer: "Yes. Share your existing thumbnails, brand colors or design references so we can create a thumbnail that fits your channel's visual identity.",
+      question: "What do we need to design a thumbnail?",
+      answer: "We require the video script, title and preferred thumbnail references to understand the content and create a suitable design.",
     },
     {
-      question: "What do you need to design a thumbnail?",
-      answer: "Share your video topic or title, key visual ideas, any required text, design references and your deadline. We can discuss alternative concepts if needed.",
+      question: "What is our revision policy?",
+      answer: "We offer three free rounds of revisions per project within the agreed scope. Additional revisions or changes requested after final delivery can be accommodated at an hourly rate or through a custom revision package.",
+    },
+    {
+      question: "How do we deliver the final files?",
+      answer: "We deliver final files through Google Drive, in the agreed resolution and file format. Alternative file-sharing platforms can also be arranged if preferred.",
+    },
+    {
+      question: "What payment methods do we accept?",
+      answer: "We accept payments through PayPal and Payoneer.",
+    },
+    {
+      question: "What are our payment terms?",
+      answer: "We typically follow a three-stage milestone payment structure: one-third before starting the project, one-third when the project is halfway complete, and the remaining one-third upon project completion. This ensures a transparent and manageable workflow for both parties.",
+    },
+    {
+      question: "How do we price our projects?",
+      answer: "Our pricing depends on the project's scope, complexity, visual style and delivery timeline. We provide a custom quote after reviewing the project requirements.",
     },
   ],
 
