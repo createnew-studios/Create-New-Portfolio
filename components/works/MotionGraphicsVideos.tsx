@@ -55,7 +55,6 @@ export default function MotionGraphicsVideos() {
   return (
     <LongVideos
       title="Motion Graphics"
-      description="Cinematic motion and creative editing."
       videos={motionGraphicsVideos}
     />
   );

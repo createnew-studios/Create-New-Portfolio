@@ -50,7 +50,6 @@ export default function RealEstateVideos() {
   return (
     <LongVideos
       title="Real Estate"
-      description="Property and location animations."
       videos={realEstateVideos}
     />
   );

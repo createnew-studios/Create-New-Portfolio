@@ -136,7 +136,7 @@ export function YouTubePlayer({
 
 export default function LongVideos({
   title = "Long-form Videos",
-  description = "Full-length visual storytelling and documentary edits.",
+  description,
   videos = longVideos,
 }: LongVideosProps) {
   const [activeIndex, setActiveIndex] =

@@ -431,7 +431,6 @@ export default function ShortVideos() {
       {/* Short Video Gallery */}
       <GallerySlider
         title="Short-form Videos"
-        description="Vertical map storytelling and geography shorts."
         items={shortVideos}
         vertical
         onSelect={setActiveIndex}

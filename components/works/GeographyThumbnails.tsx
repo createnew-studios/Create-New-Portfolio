@@ -247,7 +247,6 @@ export default function GeographyThumbnails() {
         <div data-reveal="up" data-reveal-on-load className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight md:text-3xl">Geography Thumbnails</h2>
-            <p className="mt-2 text-sm text-white/40">Custom-designed thumbnails for geography, history and documentaries.</p>
           </div>
           {/* Manual navigation arrows — autoplay otherwise runs automatically. */}
           <div className="flex shrink-0 gap-2">
