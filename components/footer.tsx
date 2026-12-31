@@ -15,7 +15,7 @@ type Social = {
 const socials: Social[] = [
   {
     name: "YouTube",
-    href: "https://youtube.com/@CreateNew",
+    href: "https://www.youtube.com/@CREATE__NEW4",
     bg: "bg-[#e11d1d]",
     icon: <path d="M8 6.5v11l9-5.5z" />,
   },
@@ -29,7 +29,7 @@ const socials: Social[] = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/company/create-new",
+    href: "https://www.linkedin.com/in/create-new/",
     bg: "bg-[#0a66c2]",
     icon: (
       <path d="M4.5 9h3.5v11H4.5zM6.25 3.5a2 2 0 110 4 2 2 0 010-4zM10 9h3.3v1.5c.5-.9 1.7-1.8 3.4-1.8 3.5 0 4.1 2.3 4.1 5.3V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20H10z" />
@@ -157,20 +157,6 @@ export default function Footer({ id }: { id: string }) {
             © {new Date().getFullYear()} Create New. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-2 text-xs text-white/40">
-            <span>Built with passion</span>
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-              className="h-4 w-4 text-teal-400"
-            >
-              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z" />
-            </svg>
-          </div>
 
         </div>
       </div>
