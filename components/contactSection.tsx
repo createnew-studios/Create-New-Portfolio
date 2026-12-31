@@ -112,8 +112,8 @@ export default function ContactForm() {
   const contactLinks = [
     {
       label: "Drop us an email",
-      value: "createnew.reach@gmail.com",
-      href: "mailto:createnew.reach@gmail.com",
+      value: "hello@createnew.studio",
+      href: "mailto:hello@createnew.studio",
       icon: MailIcon,
       external: false,
     },

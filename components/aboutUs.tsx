@@ -11,14 +11,14 @@ const OWNERS = [
     name: "Md Javed Akhtar",
     role: "Owner",
     image: "/media/team/javed.jpg",
-    email: "createnew.reach@gmail.com",
+    email: "hello@createnew.studio",
     instagram: "https://www.instagram.com/create__new4",
   },
   {
     name: "Ishan Srivastava",
     role: "Owner",
     image: "/media/team/ishan.jpg",
-    email: "createnew.reach@gmail.com",
+    email: "hello@createnew.studio",
     instagram: "https://www.instagram.com/create__new4",
   },
 ];
