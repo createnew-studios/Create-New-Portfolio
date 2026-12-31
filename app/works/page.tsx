@@ -18,12 +18,6 @@ export default function WorksPage() {
           <h1 className="text-5xl font-bold leading-none tracking-[-0.06em] sm:text-6xl md:text-8xl">
             Selected Work.
           </h1>
-
-          <p className="mt-5 max-w-[680px] text-sm leading-relaxed text-[#A3A3A3] md:text-lg">
-            Custom map animations crafted using GEOlayers 3 and
-            After Effects for YouTube channels, documentaries,
-            and vertical Shorts.
-          </p>
         </header>
 
         {/* Short-form Videos */}
