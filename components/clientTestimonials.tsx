@@ -27,30 +27,39 @@ const reviews: Review[] = [
     "name": "Kosmet"
   },
   {
+    "quote": "Really impressed with how the visuals came together. The final video looked great!",
     "name": "TopQuest"
   },
   {
+    "quote": "Create New brought an excellent visual approach to our documentary. The map animations complemented the narration and helped communicate the geographical context clearly.",
     "name": "La Minute Géographie"
   },
   {
+    "quote": "The animations added a lot of value to the video. Really happy with the visuals!",
     "name": "Glore"
   },
   {
+    "quote": "Loved the map styling and the smooth camera movements.",
     "name": "Geo Vantra"
   },
   {
+    "quote": "Great work translating geographical information into clear visual stories. Really liked how the animations made the content feel more accessible.",
     "name": "Lifemap Insights"
   },
   {
+    "quote": "A creative way to showcase the marathon route. The combination of aerial perspectives and animated maps helped bring the course to life.",
     "name": "Atlanta Track Club"
   },
   {
+    "quote": "The animations complemented the content beautifully. Great attention to detail.",
     "name": "Unmapped Geography"
   },
   {
+    "quote": "Really happy with the quality of the geographical visuals.",
     "name": "Talk of the Globe"
   },
   {
+    "quote": "Really impressed with the balance between cinematic presentation and geographical clarity. The animations helped make the story more immersive.",
     "name": "The Hidden Atlas"
   }
 ];
