@@ -1,5 +1,7 @@
 // Root layout and persistent navigation.
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { siteName, siteUrl, siteDescription, socialImage } from "@/utils/siteMetadata";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -26,8 +28,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Create New Studio",
-  description: "Creative Studio",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: "%s | Create New Studio" },
+  description: siteDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName,
+    url: "/",
+    title: siteName,
+    description: siteDescription,
+    locale: "en_US",
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteName,
+    description: siteDescription,
+    images: [socialImage],
+  },
 };
 
 export default function RootLayout({
@@ -44,6 +63,8 @@ export default function RootLayout({
         <TopBar />
         {children}
         <ScrollReveal />
+        {/* Page-view analytics only on the live production deployment. */}
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 // Home page composition and section anchors.
+import { organization } from "@/utils/siteMetadata";
 import AboutOwners from "@/components/aboutUs";
 import ContactForm from "@/components/contactSection";
 import Footer from "@/components/footer";
@@ -10,6 +11,7 @@ import FrequentlyAskedQuestions from "@/components/frequentlyAskedQuestions";
 
 export default function Home() {
   return <main className="relative overflow-x-clip bg-[#071E23]">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
     <HeroSection id="home" />
     <VideoShowcase id="work" />
     <ChannelsWorkedWith />

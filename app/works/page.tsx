@@ -1,4 +1,6 @@
 // Works gallery composition and order.
+import type { Metadata } from "next";
+import { siteName, socialImage } from "@/utils/siteMetadata";
 
 import ShortVideos from "@/components/works/ShortVideos";
 import LongVideos from "@/components/works/LongVideos";
@@ -7,6 +9,29 @@ import MotionGraphicsVideos from "@/components/works/MotionGraphicsVideos";
 import RealEstateVideos from "@/components/works/RealEstateVideos";
 import Footer from "@/components/footer";
 import GeographyThumbnails from "@/components/works/GeographyThumbnails";
+
+const worksDescription = "Explore Create New Studio’s map animation, documentary editing, motion graphics, real estate videos, short-form content and geography thumbnail portfolio.";
+
+export const metadata: Metadata = {
+  title: "Selected Work",
+  description: worksDescription,
+  alternates: { canonical: "/works" },
+  openGraph: {
+    type: "website",
+    siteName,
+    url: "/works",
+    title: "Selected Work | Create New Studio",
+    description: worksDescription,
+    locale: "en_US",
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Selected Work | Create New Studio",
+    description: worksDescription,
+    images: [socialImage],
+  },
+};
 
 export default function WorksPage() {
   return (
