@@ -5,6 +5,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import cardStyles from "./selectedWorkCard.module.css";
+import SelectedWorkCaption from "./SelectedWorkCaption";
 import AnimatedButton from "./animatedButton";
 import MediaModal from "./works/MediaModal";
 import FeaturedThumbnailSlideshow, { featuredThumbnails } from "./works/FeaturedThumbnailSlideshow";
@@ -14,7 +15,9 @@ import { YouTubePlayer } from "./works/LongVideos";
 type VideoItem = {
   id: string;
   title: string;
-  description: string;
+  category: string;
+  client: string;
+  contribution: string;
   // A poster-only card is supported until its local video preview is available.
   videoSrc?: string;
   youtubeUrl: string;
@@ -26,8 +29,10 @@ type VideoItem = {
 const VIDEOS: VideoItem[] = [
   {
     id: "congo-documentary",
-    title: "Congo Documentary Map Animation",
-    description: "Map-based visual storytelling for La Minute Géographie’s documentary on the Congo.",
+    title: "Congo Documentary",
+    category: "Documentary",
+    client: "La Minute Géographie",
+    contribution: "Map Animation",
     // Silent, lightweight one-minute preview from the studio’s supplied footage.
     videoSrc: "/media/selected-works/congo-documentary-preview.mp4",
     youtubeUrl: "https://youtu.be/HYQ4qJeYF38",
@@ -36,16 +41,20 @@ const VIDEOS: VideoItem[] = [
   {
     // Lightweight first-minute loop; full film opens in the shared video modal.
     id: "atlanta-marathon",
-    title: "Marathon Route Animation",
-    description: "Animated Atlanta marathon course with aerial maps, landmarks and elevation profiles.",
+    title: "Atlanta Marathon",
+    category: "Sports & Events",
+    client: "Atlanta Track Club",
+    contribution: "Route Animation",
     videoSrc: "/media/selected-works/atlanta-marathon-preview.mp4",
     youtubeUrl: "https://youtu.be/7CM8A44kArU",
     poster: "/media/selected-works/atlanta-marathon-poster.jpg",
   },
   {
     id: "hawaii-luxury-mansion",
-    title: "Real Estate Animation",
-    description: "Cinematic property visuals and animated location maps for a luxury Hawaii mansion.",
+    title: "Hawaii Luxury Mansion",
+    category: "Real Estate",
+    client: "Personal Project",
+    contribution: "Property & Location Animation",
     videoSrc: "/media/selected-works/hawaii-luxury-mansion-preview.mp4",
     youtubeUrl: "https://youtu.be/qnG0L6hT3m0",
     poster: "/media/works/real-estate/hawaii-luxury-mansion.jpg",
@@ -53,7 +62,9 @@ const VIDEOS: VideoItem[] = [
   {
     id: "map-animation",
     title: "Map Animation",
-    description: "Custom geographic storytelling with cinematic map motion.",
+    category: "Documentary",
+    client: "Personal Project",
+    contribution: "Map Animation",
     // Silent 60-second preview; the full film opens through the YouTube modal.
     videoSrc: "/media/selected-works/map-animation-preview.mp4",
     youtubeUrl: "https://youtu.be/_89YYh8vEWQ",
@@ -61,8 +72,10 @@ const VIDEOS: VideoItem[] = [
   {
     // Lightweight muted preview from the supplied original; full video opens in the shared modal.
     id: "fansy-map-animation",
-    title: "Fansy Map Animation",
-    description: "Expressive geography storytelling with cinematic map motion inspired by GeoGlobeTales.",
+    title: "Fancy Map Animation",
+    category: "Geography & Education",
+    client: "TopQuest",
+    contribution: "Full Video Editing & Animation",
     videoSrc: "/media/selected-works/fancy-map-animation-preview.mp4",
     youtubeUrl: "https://youtu.be/HraZwPDYzVE",
     poster: "/media/selected-works/fancy-map-animation-poster.jpg",
@@ -173,14 +186,12 @@ const VideoCard = memo(function VideoCard({
         </span>
       </span>
 
-      <span className={`${cardStyles.caption} block`}>
-        <span className="block text-sm font-semibold uppercase tracking-wide text-[#F4EFE6] md:text-base">
-          {video.title}
-        </span>
-        <span className="mt-1 block max-w-[38ch] text-sm leading-relaxed text-[#A9C0BB] md:text-base">
-          {video.description}
-        </span>
-      </span>
+      <SelectedWorkCaption
+        title={video.title}
+        category={video.category}
+        client={video.client}
+        contribution={video.contribution}
+      />
     </button>
   );
 });

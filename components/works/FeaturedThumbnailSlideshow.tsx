@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Maximize } from "lucide-react";
 import styles from "./FeaturedThumbnailSlideshow.module.css";
 import cardStyles from "../selectedWorkCard.module.css";
+import SelectedWorkCaption from "../SelectedWorkCaption";
 
 // Reuse the lightweight 640 × 360 gallery previews; never load full-size artwork here.
 // Display order follows the six examples selected for the homepage.
@@ -114,14 +115,12 @@ export default function FeaturedThumbnailSlideshow({ active, onSelect }: { activ
           <Maximize size={18} />
         </span>
       </span>
-      <span className={`${cardStyles.caption} block`}>
-        <span className="block text-sm font-semibold uppercase tracking-wide text-[#F4EFE6] md:text-base">
-          Geography Thumbnails
-        </span>
-        <span className="mt-1 block max-w-[38ch] text-sm leading-relaxed text-[#A9C0BB] md:text-base">
-          High-impact map-based thumbnails for geography, history and documentary storytelling.
-        </span>
-      </span>
+      <SelectedWorkCaption
+        title="Geography Thumbnails"
+        category="YouTube Content"
+        client="Multiple Clients"
+        contribution="Thumbnail Design"
+      />
     </button>
   );
 }
