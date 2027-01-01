@@ -238,8 +238,10 @@ export default function KaciSmithHero({ id }: HeroProps) {
           autoAlpha: 0,
         });
 
+        // On phones, wait for fonts before starting so the entrance never restarts.
         const entrance = gsap.timeline({
           delay: 0.2,
+          paused: window.matchMedia("(max-width: 767px)").matches,
         });
 
         entrance.to(letters, {
@@ -386,12 +388,13 @@ export default function KaciSmithHero({ id }: HeroProps) {
                   fontSize: "clamp(2rem, 8vw, 10rem)",
                 }}
               >
+                {/* Hide mobile letters before hydration; GSAP reveals them when ready. */}
                 {/* Keep the vertical reveal mask, with side room for tightly tracked glyphs. */}
                 <span className="relative inline-flex overflow-hidden px-[0.1em]">
                   {TITLE.split("").map((letter, index) => (
                     <span
                       key={index}
-                      className="hero-letter inline-block"
+                      className="hero-letter inline-block motion-safe:max-md:invisible motion-safe:max-md:opacity-0"
                       aria-hidden="true"
                       style={{
                         marginRight:
