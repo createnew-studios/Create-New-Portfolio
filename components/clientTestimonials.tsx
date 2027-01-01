@@ -12,7 +12,7 @@ type Review = { quote?: string; name: string };
 const reviews: Review[] = [
   {
     "quote": "Great job!! 10/10 would recommend. Can't wait to work more with him. Did exactly what I asked and took the time to get to know my vision for the project. He even did multiple revisions to make sure I was happy. Could not be more pleased with this work!",
-    "name": "Cenglish"
+    "name": "Steve"
   },
   {
     "quote": "Impressive work.",
