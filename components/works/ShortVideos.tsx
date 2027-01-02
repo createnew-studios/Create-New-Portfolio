@@ -40,6 +40,11 @@ const shortVideos: ShortVideo[] = [
     video: "/media/works/shorts/full/country-closest-to-space.mp4",
   },
   {
+    title: "Iran–Israel Conflict",
+    preview: "/media/works/shorts/previews/iran-israel-conflict.mp4",
+    video: "/media/works/shorts/full/iran-israel-conflict.mp4",
+  },
+  {
     title: "Why There's No Road Through the Darién Gap",
     preview: "/media/works/shorts/previews/darien-gap.mp4",
     video: "/media/works/shorts/full/darien-gap.mp4",
